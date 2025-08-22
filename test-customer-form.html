@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Information Form Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .container {
+            background: white;
+            border-radius: 8px;
+            padding: 30px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+        .subtitle {
+            color: #666;
+            margin-bottom: 30px;
+        }
+        .form-section {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        .form-title {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+        .optional-label {
+            color: #6c757d;
+            font-size: 14px;
+            font-weight: normal;
+            margin-left: 8px;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+            color: #212529;
+        }
+        input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #dee2e6;
+            border-radius: 4px;
+            font-size: 16px;
+            box-sizing: border-box;
+        }
+        input:focus {
+            outline: none;
+            border-color: #007bff;
+            box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.25);
+        }
+        .button-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        button {
+            flex: 1;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        .btn-primary {
+            background: #28a745;
+            color: white;
+        }
+        .btn-primary:hover {
+            background: #218838;
+        }
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+        }
+        .btn-secondary:hover {
+            background: #5a6268;
+        }
+        .success-message {
+            background: #d4edda;
+            border: 1px solid #c3e6cb;
+            color: #155724;
+            padding: 15px;
+            border-radius: 4px;
+            margin-top: 20px;
+            display: none;
+        }
+        .info-box {
+            background: #e7f3ff;
+            border: 1px solid #b3d9ff;
+            color: #004085;
+            padding: 15px;
+            border-radius: 4px;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>POS System - Customer Information Test</h1>
+        <p class="subtitle">Testing the new customer information fields for loyalty program</p>
+        
+        <div class="info-box">
+            <strong>✨ New Feature:</strong> The checkout process now includes optional customer information fields. 
+            Customers can provide their name, phone, email, and address for future loyalty program benefits. 
+            All fields are optional and the checkout can proceed without filling them.
+        </div>
+
+        <div class="form-section">
+            <div class="form-title">
+                Customer Information
+                <span class="optional-label">(Optional - for loyalty program)</span>
+            </div>
+            
+            <form id="customerForm">
+                <div class="form-group">
+                    <label for="name">Name</label>
+                    <input type="text" id="name" placeholder="Customer name">
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="phone">Phone</label>
+                        <input type="tel" id="phone" placeholder="Phone number">
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" placeholder="Email address">
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="street">Street Address</label>
+                    <input type="text" id="street" placeholder="Street address">
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="city">City</label>
+                        <input type="text" id="city" placeholder="City">
+                    </div>
+                    <div class="form-group">
+                        <label for="state">State</label>
+                        <input type="text" id="state" placeholder="State" maxlength="2">
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="zip">ZIP Code</label>
+                    <input type="text" id="zip" placeholder="ZIP code" maxlength="10">
+                </div>
+            </form>
+        </div>
+
+        <div class="button-group">
+            <button class="btn-secondary" onclick="skipCustomerInfo()">Skip & Continue</button>
+            <button class="btn-primary" onclick="saveCustomerInfo()">Save & Process Payment</button>
+        </div>
+
+        <div id="successMessage" class="success-message">
+            <strong>✅ Success!</strong> Customer information saved. Processing payment...
+        </div>
+    </div>
+
+    <script>
+        function saveCustomerInfo() {
+            const customerData = {
+                name: document.getElementById('name').value,
+                phone: document.getElementById('phone').value,
+                email: document.getElementById('email').value,
+                address: {
+                    street: document.getElementById('street').value,
+                    city: document.getElementById('city').value,
+                    state: document.getElementById('state').value,
+                    zip: document.getElementById('zip').value
+                }
+            };
+            
+            console.log('Customer Data:', customerData);
+            document.getElementById('successMessage').style.display = 'block';
+            
+            setTimeout(() => {
+                alert('Customer information saved successfully!\n\nData collected:\n' + 
+                      `Name: ${customerData.name || 'Not provided'}\n` +
+                      `Phone: ${customerData.phone || 'Not provided'}\n` +
+                      `Email: ${customerData.email || 'Not provided'}\n` +
+                      `Address: ${customerData.address.street || 'Not provided'}`);
+            }, 500);
+        }
+        
+        function skipCustomerInfo() {
+            alert('Proceeding to payment without customer information.\nThe order will be processed as a guest checkout.');
+        }
+    </script>
+</body>
+</html>
